@@ -3,19 +3,35 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Welcome - Register/Login System</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <meta name="description" content="Welcome to the Employee Portal">
+    <title>Welcome - Employee Portal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <div class="container">
-        <h1>Welcome</h1>
-        <p class="subtitle">Please choose an option below to continue.</p>
+        <h1>Employee Portal</h1>
+        <p class="subtitle">Securely manage your data and organization.</p>
         
         <div class="links">
-            <button onclick="window.location.href='login.html'" style="margin-bottom: 10px;">Login to your account</button>
-            <button onclick="window.location.href='register.html'" style="background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.2);">Register new account</button>
+            <button onclick="window.location.href='login.html'">Login to Account</button>
+            <button class="btn-secondary" onclick="window.location.href='register.html'">Create New Account</button>
         </div>
     </div>
+    
+    <script>
+        // Redirect to profile or dashboard if already logged in
+        document.addEventListener('DOMContentLoaded', () => {
+            const token = localStorage.getItem('token');
+            const role = localStorage.getItem('role');
+            if (token) {
+                if (role === 'Manager') {
+                    window.location.href = 'dashboard.html';
+                } else {
+                    window.location.href = 'profile.html';
+                }
+            }
+        });
+    </script>
 </body>
 </html>

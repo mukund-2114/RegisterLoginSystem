@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Manager Dashboard">
+    <title>Manager Dashboard - Employee Portal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <div class="header-flex">
+            <div>
+                <h1>Manager Dashboard</h1>
+                <p class="subtitle" style="margin-bottom:0; text-align:left;">Manage all employees in the system</p>
+            </div>
+            <div class="header-actions">
+                <button class="btn-secondary" onclick="window.location.href='profile.html'">My Profile</button>
+                <button onclick="openAddUserModal()">Add New User</button>
+                <button class="btn-danger" id="logout-btn-dash">Logout</button>
+            </div>
+        </div>
+
+        <div id="dash-message-box" class="message-box"></div>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Username</th>
+                        <th>Full Name</th>
+                        <th>Email</th>
+                        <th>Role</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="users-tbody">
+                    <!-- Data populated via app.js -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Modal for Add/Edit User -->
+    <div id="user-modal" class="modal">
+        <div class="modal-content">
+            <h2 id="modal-title">Add New User</h2>
+            <form id="modal-form">
+                <input type="hidden" id="modal-userId">
+                <div class="form-group">
+                    <label for="modal-username">Username</label>
+                    <input type="text" id="modal-username" required>
+                </div>
+                <div class="form-group">
+                    <label for="modal-email">Email</label>
+                    <input type="email" id="modal-email" required>
+                </div>
+                <div class="form-group">
+                    <label for="modal-fullName">Full Name</label>
+                    <input type="text" id="modal-fullName" required>
+                </div>
+                <div class="form-group">
+                    <label for="modal-role">Role</label>
+                    <select id="modal-role">
+                        <option value="Normal">Normal</option>
+                        <option value="Manager">Manager</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="modal-password">Password</label>
+                    <input type="password" id="modal-password" placeholder="Leave blank to keep same (edit only)">
+                </div>
+                <div style="display:flex; gap:10px;">
+                    <button type="submit" id="modal-submit-btn">Save</button>
+                    <button type="button" class="btn-secondary" onclick="closeUserModal()">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const token = localStorage.getItem('token');
+            const role = localStorage.getItem('role');
+            if(!token || role !== 'Manager') {
+                window.location.href = 'login.html';
+            } else {
+                fetchUsers();
+            }
+
+            document.getElementById('logout-btn-dash').addEventListener('click', () => {
+                localStorage.removeItem('token');
+                localStorage.removeItem('role');
+                window.location.href = 'index.html';
+            });
+        });
+    </script>
+</body>
+</html>

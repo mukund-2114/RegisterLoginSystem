@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Employee Profile">
+    <title>My Profile - Employee Portal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>My Profile</h1>
+        <p class="subtitle">View and update your personal information</p>
+        
+        <form id="profile-form">
+            <div class="form-group">
+                <label>Username</label>
+                <input type="text" id="prof-username" disabled style="background: rgba(255,255,255,0.05); color: #64748b;">
+            </div>
+            <div class="form-group">
+                <label>Role</label>
+                <input type="text" id="prof-role" disabled style="background: rgba(255,255,255,0.05); color: #64748b;">
+            </div>
+            <div class="form-group">
+                <label for="prof-email">Email</label>
+                <input type="email" id="prof-email" name="email" required>
+            </div>
+            <div class="form-group">
+                <label for="prof-fullName">Full Name</label>
+                <input type="text" id="prof-fullName" name="fullName" required>
+            </div>
+            <div class="form-group">
+                <label for="prof-password">New Password (leave blank to keep current)</label>
+                <input type="password" id="prof-password" name="password" placeholder="New password...">
+            </div>
+            <button type="submit">Update Profile</button>
+        </form>
+
+        <div id="message-box"></div>
+
+        <div class="nav-links">
+            <button class="btn-secondary" id="logout-btn" style="width: auto; padding: 8px 16px;">Logout</button>
+            <button class="btn-secondary" id="dash-btn" style="width: auto; padding: 8px 16px; display: none;" onclick="window.location.href='dashboard.html'">Manager Dashboard</button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const token = localStorage.getItem('token');
+            if(!token) window.location.href = 'login.html';
+            
+            if(localStorage.getItem('role') === 'Manager') {
+                document.getElementById('dash-btn').style.display = 'inline-block';
+            }
+        });
+    </script>
+</body>
+</html>
